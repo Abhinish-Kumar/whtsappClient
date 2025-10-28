@@ -1,0 +1,87 @@
+/* ✅ Scrollable container (optional if this list is part of a sidebar) */
+#usersList {
+  height: 100%;
+  overflow-y: auto;
+  background-color: #111b21; /* WhatsApp dark sidebar */
+  padding: 10px;
+  color: #e9edef;
+  scrollbar-width: thin;
+  scrollbar-color: #2a3942 #111b21;
+}
+
+/* Scrollbar styling for Chrome */
+#usersList::-webkit-scrollbar {
+  width: 6px;
+}
+#usersList::-webkit-scrollbar-thumb {
+  background: #2a3942;
+  border-radius: 10px;
+}
+
+/* ✅ Each user card */
+.singleUser {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: #202c33;
+  border-radius: 10px;
+  padding: 0.8rem 1rem;
+  margin-bottom: 8px;
+  cursor: pointer;
+  transition: background 0.3s ease, transform 0.1s ease;
+}
+
+.singleUser>div{
+            display: flex;
+            gap: 1rem;
+}
+
+/* Hover effect */
+.singleUser:hover {
+  background-color: #2a3942;
+  transform: scale(1.02);
+}
+
+/* ✅ User details (left section) */
+.singleUser p {
+  font-size: 1rem;
+  font-weight: 500;
+  color: #e9edef;
+  margin: 0;
+  text-transform: capitalize;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* ✅ Avatar circle with initial */
+.singleUser .avatar {
+  background-color: #00a884;
+  color: white;
+  font-weight: 600;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 1rem;
+}
+
+/* ✅ Online/offline dot */
+.singleUser span {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  margin-left: 10px;
+  box-shadow: 0 0 5px rgba(0, 0, 0, 0.2);
+}
+
+/* ✅ Active/inactive states */
+.singleUser span.active {
+  background-color: #25d366; /* WhatsApp green */
+}
+
+.singleUser span.inactive {
+  background-color: #8696a0;
+}

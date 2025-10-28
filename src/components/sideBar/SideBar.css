@@ -1,0 +1,182 @@
+/* === SIDEBAR CONTAINER === */
+#sidebar {
+  /* width: 30%; */
+  height: 100vh;
+  display: flex;
+  background-color: #111b21; /* WhatsApp dark sidebar */
+  border-right: 1px solid #2f3b43;
+  font-family: "Segoe UI", sans-serif;
+}
+
+/* === LEFT MENU (Icons Column) === */
+#sidebar menu {
+  width: 15%;
+  height: 100%;
+  background-color: #202c33;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.7rem 0;
+  border-right: 1px solid #2f3b43;
+}
+
+#sidebar menu > div {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  position: relative;
+}
+
+#sidebar menu > div>div >p {
+  width: 2.5rem;
+  height: 2.5rem;
+  background-color: #00a884; /* WhatsApp green */
+  border-radius: 50%;
+  color: white;
+  font-weight: bold;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+#sidebar menu > div p:hover {
+  transform: scale(1.1);
+}
+
+/* === AUTH OPTIONS DROPDOWN === */
+.authOptions {
+  position: absolute;
+  bottom: 3.5rem;
+  left: 3rem;
+  background-color: #1e2a32;
+  border: 1px solid #2f3b43;
+  border-radius: 0.7rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: 0.8rem 1rem;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+  z-index: 10;
+  animation: fadeIn 0.25s ease;
+  min-width: 8rem;
+}
+
+/* 🎨 AUTH BUTTONS (Login / Register) - TRANSPARENT STYLE */
+.authOptions p {
+  background: transparent;
+  color: #e9edef;
+  font-weight: 500;
+  margin: 0;
+  padding: 0.6rem 0.8rem;
+  border-radius: 0.5rem;
+  cursor: pointer;
+  text-align: center;
+  font-size: 0.9rem;
+  letter-spacing: 0.3px;
+  transition: all 0.25s ease-in-out;
+  border: 1px solid transparent;
+}
+
+.authOptions p:hover {
+  background-color: #2a3942;
+  border-color: #00a884;
+  color: #00a884;
+  transform: translateY(-1px);
+  box-shadow: 0 2px 6px rgba(0, 168, 132, 0.3);
+}
+
+/* ✨ Click effect */
+.authOptions p:active {
+  transform: scale(0.97);
+  box-shadow: 0 0 8px rgba(0, 168, 132, 0.5);
+}
+
+/* Fade-in animation */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* === RIGHT PANEL (User List) === */
+#sidebar aside {
+  width: 85%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background-color: #111b21;
+}
+
+/* === HEADER === */
+#sidebar aside header {
+  height: 10%;
+  background-color: #202c33;
+  color: #e9edef;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.3rem;
+  font-weight: bold;
+  border-bottom: 1px solid #2f3b43;
+}
+
+/* === USERS LIST SCROLL AREA === */
+#usersList {
+  height: 90%;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #374045 #111b21;
+}
+
+#usersList::-webkit-scrollbar {
+  width: 6px;
+}
+
+#usersList::-webkit-scrollbar-thumb {
+  background-color: #374045;
+  border-radius: 10px;
+}
+
+/* === SINGLE USER ITEM === */
+.singleUser {
+  background-color: transparent;
+  padding: 0.8rem 1rem;
+  color: #e9edef;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+  border-bottom: 1px solid #2f3b43;
+  transition: background 0.3s ease;
+}
+
+.singleUser:hover {
+  background-color: #2a3942;
+}
+
+.singleUser p {
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+/* === ONLINE/OFFLINE DOT === */
+.singleUser span {
+  width: 0.6rem;
+  height: 0.6rem;
+  border-radius: 50%;
+  background-color: #00a884;
+}
+
+.singleUser span[style*="white"] {
+  background-color: #4c5256; /* offline grey */
+}

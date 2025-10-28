@@ -1,0 +1,133 @@
+/* === MAIN CONTAINER === */
+#main_msg_container {
+  /* width: 70%; */
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background-color: #0b141a; /* WhatsApp chat background */
+  border-left: 1px solid #2f3b43;
+  font-family: "Segoe UI", sans-serif;
+  position: relative;
+}
+
+/* === HEADER (Chat Info Bar) === */
+#main_msg_container header {
+  height: 10%;
+  background-color: #202c33;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 1.2rem;
+  color: #e9edef;
+  border-bottom: 1px solid #2f3b43;
+}
+
+#main_msg_container header h3 {
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+#main_msg_container header .userStatus {
+  font-size: 0.85rem;
+  color: #8696a0;
+}
+
+/* === MESSAGES AREA === */
+#main_msg_container .messages {
+  flex: 1;
+  padding: 1rem 2rem;
+  overflow-y: auto;
+  background-image: url("https://i.imgur.com/mqU0Y2T.png"); /* WhatsApp bg pattern */
+  background-size: contain;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  scrollbar-width: thin;
+  scrollbar-color: #374045 #111b21;
+}
+
+#main_msg_container .messages::-webkit-scrollbar {
+  width: 6px;
+}
+
+#main_msg_container .messages::-webkit-scrollbar-thumb {
+  background-color: #374045;
+  border-radius: 10px;
+}
+
+/* === MESSAGE BUBBLES === */
+.message {
+  max-width: 60%;
+  padding: 0.6rem 1rem;
+  border-radius: 0.7rem;
+  font-size: 0.95rem;
+  line-height: 1.3rem;
+  position: relative;
+  word-wrap: break-word;
+}
+
+/* Sender (You) */
+.message.sent {
+  background-color: #005c4b;
+  color: #e9edef;
+  align-self: flex-end;
+  border-bottom-right-radius: 0.1rem;
+}
+
+/* Receiver (Other User) */
+.message.received {
+  background-color: #202c33;
+  color: #e9edef;
+  align-self: flex-start;
+  border-bottom-left-radius: 0.1rem;
+}
+
+/* Message Timestamp */
+.message span.time {
+  font-size: 0.7rem;
+  color: #b1b3b5;
+  position: absolute;
+  bottom: 2px;
+  right: 8px;
+}
+
+/* === FOOTER (Input Bar) === */
+#main_msg_container footer {
+  height: 10%;
+  background-color: #202c33;
+  display: flex;
+  align-items: center;
+  padding: 0 1rem;
+  border-top: 1px solid #2f3b43;
+  gap: 1rem;
+}
+
+#main_msg_container footer input {
+  flex: 1;
+  background-color: #2a3942;
+  border: none;
+  outline: none;
+  color: #e9edef;
+  font-size: 0.95rem;
+  border-radius: 2rem;
+  padding: 0.7rem 1.2rem;
+}
+
+#main_msg_container footer button {
+  background-color: #00a884;
+  border: none;
+  color: white;
+  border-radius: 50%;
+  width: 2.5rem;
+  height: 2.5rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s ease;
+}
+
+#main_msg_container footer button:hover {
+  transform: scale(1.1);
+}

@@ -1,0 +1,17 @@
+*{
+margin:0;
+padding:0;
+}
+*,*::before,*::after{
+box-sizing: border-box;
+}
+:root{
+--default-padding:5rem;
+}
+
+#root{
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            background-color: #05363f;
+}

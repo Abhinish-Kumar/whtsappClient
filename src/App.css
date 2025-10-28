@@ -1,0 +1,37 @@
+.App {
+  display: flex;
+  height: 100vh;
+  width: 100%;
+  overflow: hidden;
+}
+
+.sidebarContainer {
+  width: 30%;
+  min-width: 280px;
+}
+
+.mainContainer {
+  width: 70%;
+  flex-grow: 1;
+}
+
+/* === Responsive === */
+@media (max-width: 768px) {
+  .App {
+    flex-direction: column;
+  }
+
+  .sidebarContainer,
+  .mainContainer {
+    width: 100%;
+    height: 100%;
+  }
+
+  .hideOnMobile {
+    display: none;
+  }
+
+  .showOnMobile {
+    display: block;
+  }
+}
